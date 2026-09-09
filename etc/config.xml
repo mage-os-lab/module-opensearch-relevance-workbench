@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <osrw>
+            <llm>
+                <enabled>0</enabled>
+                <allowlisted_models/>
+                <prompt>Rate each product in {{hits}} as 0.0, 0.5, or 1.0 for the search query "{{queryText}}".</prompt>
+                <context_fields>name,sku</context_fields>
+                <token_limit>1000</token_limit>
+                <maximum_retries>0</maximum_retries>
+                <processing_timeout_minutes>15</processing_timeout_minutes>
+            </llm>
+        </osrw>
+    </default>
+</config>

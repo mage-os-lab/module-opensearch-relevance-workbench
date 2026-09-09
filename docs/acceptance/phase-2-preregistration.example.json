@@ -1,0 +1,64 @@
+{
+    "schema_version": 1,
+    "environment": {
+        "name": "OPEN",
+        "store_id": 0,
+        "store_code": "OPEN"
+    },
+    "session": {
+        "date": "OPEN",
+        "timezone": "OPEN",
+        "operator": "OPEN",
+        "independent_reviewer": "OPEN"
+    },
+    "artifact": {
+        "module_commit": "OPEN",
+        "runtime_image_id": "OPEN",
+        "search_relevance_tag": "OPEN",
+        "search_relevance_commit": "OPEN",
+        "ml_commons_tag": "OPEN",
+        "ml_commons_commit": "OPEN",
+        "rollback_image_id": "OPEN",
+        "magento_backup_sha256": "OPEN",
+        "opensearch_config_backup_sha256": "OPEN"
+    },
+    "ownership": {
+        "runtime_owner": "OPEN",
+        "connector_owner": "OPEN",
+        "provider_cost_owner": "OPEN",
+        "operations_owner": "OPEN"
+    },
+    "provider": {
+        "model_id": "OPEN",
+        "display_name": "OPEN",
+        "provider": "OPEN",
+        "spend_ceiling_amount": "0.00",
+        "spend_ceiling_currency": "OPEN"
+    },
+    "calibration": {
+        "snapshot_uuid": "OPEN",
+        "snapshot_sha256": "OPEN",
+        "baseline_uuid": "OPEN",
+        "baseline_sha256": "OPEN",
+        "candidate_uuid": "OPEN",
+        "candidate_sha256": "OPEN",
+        "index_evidence_uuid": "OPEN",
+        "physical_index": "OPEN",
+        "human_reviewer": "OPEN",
+        "query_count": 0,
+        "pair_count": 0,
+        "known_item_query": "OPEN",
+        "known_item_expected_item": "OPEN",
+        "agreement_floor": 0.6,
+        "disclosed_fields": [
+            "name",
+            "sku"
+        ]
+    },
+    "policy": {
+        "support_window": "OPEN",
+        "retirement_date": "OPEN",
+        "logging_retention_policy": "OPEN",
+        "exit_rule": "Stop on identity drift, scope expansion, missing coverage, or an unbounded provider request."
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "schema_version": 1,
+    "preregistration_sha256": "688cbd817c0d1187790b0898880d236322ee419c41dc7fd75e703dadde6ae7e0",
+    "operations_record_sha256": "6a929d2d37c4bdadd09f994da7fdf5bc8a59b86ab29d6d0a664aefed7f422f7c",
+    "module_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "runtime_image_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "environment_name": "Disposable private-lab fixture",
+    "store_id": 2,
+    "evidence_source": "APPROVED_DETERMINISTIC_FIXTURE",
+    "authenticated_admin_actor": "Fixture Operator",
+    "authenticated_admin_actor_id": 42,
+    "partial_state": "PARTIAL",
+    "partial_reason_codes": [
+        "PROVIDER_FAILURES_PRESENT",
+        "UNRATED_PAIRS_PRESENT"
+    ],
+    "partial_missing_pairs_visible": true,
+    "partial_decision_eligible": false,
+    "partial_evidence_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "failed_state": "FAILED",
+    "failed_reason_codes": [
+        "REMOTE_RESULT_INVALID"
+    ],
+    "failed_fabricated_ratings": false,
+    "failed_decision_eligible": false,
+    "failed_evidence_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "interrupted_state": "INTERRUPTED",
+    "interrupted_reason_codes": [
+        "PROCESSING_DEADLINE_EXCEEDED"
+    ],
+    "interrupted_auto_resubmitted": false,
+    "interrupted_decision_eligible": false,
+    "interrupted_evidence_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "stale_submission_rejected": true,
+    "stale_provider_call_created": false,
+    "stale_evidence_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+    "resubmission_requires_new_preview": true,
+    "resubmission_requires_new_authorization": true,
+    "provider_calls_made": 0,
+    "provider_spend_amount": "0.00",
+    "provider_spend_currency": "USD",
+    "live_search_mutated": false,
+    "credential_material_recorded": false,
+    "console_error_count": 0,
+    "observed_at": "2026-09-02T12:32:00+00:00",
+    "evidence_reviewer": "Fixture Reviewer",
+    "evidence_reviewed_at": "2026-09-02T12:33:00+00:00"
+}

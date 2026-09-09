@@ -1,0 +1,8 @@
+services:
+  opensearch:
+    image: osrw-mageos-llm-runtime-candidate:3.8.0.0
+    build:
+      context: ../..
+      dockerfile: Test/Fixture/OpenSearch/Dockerfile.llm
+      args:
+        SOURCE_DATE_EPOCH: "${OSRW_SOURCE_DATE_EPOCH:-0}"

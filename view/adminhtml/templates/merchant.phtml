@@ -1,0 +1,193 @@
+<?php
+/** @var \MageOS\OpenSearchRelevanceWorkbench\Block\Adminhtml\Merchant $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$screen = $block->getScreen();
+$review = $screen['review'];
+$data = $review['data'] ?? [];
+$stage = $data['stage'] ?? 'HOME';
+$step = in_array($stage, ['RATE', 'COMPARE'], true) ? 2 : (in_array($stage, ['DECIDE', 'APPLIED', 'KEPT', 'RESTORED'], true) ? 3 : 1);
+$updateUrl = $block->getUrl('osrw/merchant/update');
+?>
+<div class="osrw-merchant" data-mage-init='{"MageOS_OpenSearchRelevanceWorkbench/js/merchant":{}}'>
+    <header class="osrw-merchant__header">
+        <div><p class="osrw-merchant__eyebrow"><?= $escaper->escapeHtml(__('SEARCH PERFORMANCE')) ?></p>
+            <h2><?= $escaper->escapeHtml(__('Help shoppers find the right products')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('Review a small set of searches, compare a proposed change, and decide what goes live.')) ?></p></div>
+        <?php if ($block->canUseExpert()): ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('osrw/workbench/index', ['store_id' => $screen['store_id']])) ?>"><?= $escaper->escapeHtml(__('Advanced workbench')) ?></a>
+        <?php endif; ?>
+    </header>
+    <form class="osrw-merchant__store" method="get" action="<?= $escaper->escapeUrl($block->getUrl('osrw/merchant/index')) ?>">
+        <label for="merchant-store"><?= $escaper->escapeHtml(__('Store view')) ?></label>
+        <select id="merchant-store" name="store_id" class="admin__control-select">
+            <?php foreach ($screen['stores'] as $id => $label): ?>
+                <option value="<?= (int)$id ?>" <?= (int)$id === $screen['store_id'] ? 'selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Switch store')) ?></button>
+        <span><?= $escaper->escapeHtml(__('Each store view has its own settings and reviews.')) ?></span>
+    </form>
+    <?php if ($screen['error']): ?>
+        <div class="osrw-merchant__notice osrw-merchant__notice--warning" role="alert"><?= $escaper->escapeHtml($screen['error']) ?></div>
+    <?php endif; ?>
+    <?php if ($screen['store_id'] > 0): ?>
+        <section class="osrw-merchant__live" aria-label="<?= $escaper->escapeHtmlAttr(__('Current search settings')) ?>">
+            <div><span class="osrw-merchant__badge"><?= $escaper->escapeHtml(__('Currently live')) ?></span>
+                <h3><?= $escaper->escapeHtml($screen['live'] && $screen['live']->getTransformation()['type'] !== 'STOCK' ? __('Reviewed search settings') : __('Standard search settings')) ?></h3>
+                <p><?= $escaper->escapeHtml($screen['store_label']) ?>
+                    <?php if ($screen['live']): ?> · <?= $escaper->escapeHtml(__('Last changed %1 UTC', $screen['live']->getCreatedAt())) ?><?php endif; ?></p>
+            </div>
+            <p><?= $escaper->escapeHtml(__('Preparing and rating a comparison does not change what shoppers see.')) ?></p>
+        </section>
+        <?php if ($review && !in_array($stage, ['KEPT', 'RESTORED', 'APPLIED'], true)): ?>
+            <ol class="osrw-merchant__steps" aria-label="<?= $escaper->escapeHtmlAttr(__('Review progress')) ?>">
+                <?php foreach ([1 => __('Choose searches'), 2 => __('Review products'), 3 => __('Decide')] as $number => $label): ?>
+                    <li class="<?= $number === $step ? 'is-current' : '' ?>" <?= $number === $step ? 'aria-current="step"' : '' ?>><span><?= (int)$number ?></span><?= $escaper->escapeHtml($label) ?></li>
+                <?php endforeach; ?>
+            </ol>
+        <?php endif; ?>
+        <?php if (!empty($data['error'])): ?>
+            <div class="osrw-merchant__notice osrw-merchant__notice--warning" role="alert"><?= $escaper->escapeHtml($data['error']) ?></div>
+        <?php endif; ?>
+        <?php if ($review): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($updateUrl) ?>" class="osrw-merchant__review" data-review-form>
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="store_id" value="<?= (int)$review['store_id'] ?>">
+                <input type="hidden" name="review_id" value="<?= $escaper->escapeHtmlAttr($review['id']) ?>">
+                <input type="hidden" name="revision" value="<?= (int)$review['revision'] ?>">
+                <?php if ($stage === 'CHOOSE'): ?>
+                    <h2><?= $escaper->escapeHtml(__('Which searches would you like to improve?')) ?></h2>
+                    <p><?= $escaper->escapeHtml(__('Choose five searches that matter to this store. Include searches with poor results as well as ones that already work well.')) ?></p>
+                    <p class="osrw-merchant__muted"><?= $escaper->escapeHtml(__('From %1 to %2 UTC. Counts reflect the stored search records for this period. Private-looking queries and redirects are excluded.', $data['parameters']['source_window_start'], $data['parameters']['source_window_end'])) ?></p>
+                    <div class="osrw-merchant__proposal"><strong><?= $escaper->escapeHtml(__('What we will test')) ?></strong><p><?= $escaper->escapeHtml(__('Give product-name matches more influence, while preserving your other search settings. You will judge whether the resulting products are useful.')) ?></p></div>
+                    <p class="osrw-merchant__selection" role="status" aria-live="polite" data-selection-count><?= $escaper->escapeHtml(__('Choose exactly five searches')) ?></p>
+                    <?php if (count($data['entries']) < 5): ?>
+                        <div class="osrw-merchant__notice"><?= $escaper->escapeHtml(__('There are not yet five eligible searches in this period. Try the last 90 days below, or return after more shoppers have searched.')) ?></div>
+                    <?php endif; ?>
+                    <div class="osrw-merchant__search-list">
+                        <?php foreach ($data['entries'] as $entry): ?>
+                            <label class="osrw-merchant__search"><input type="checkbox" name="searches[]" value="<?= $escaper->escapeHtmlAttr($entry['hash']) ?>">
+                                <strong><?= $escaper->escapeHtml($entry['text']) ?></strong><span><?= $escaper->escapeHtml(__('%1 searches', $entry['popularity'])) ?></span>
+                                <span class="<?= (int)$entry['results'] === 0 ? 'osrw-merchant__warning-text' : '' ?>"><?= $escaper->escapeHtml((int)$entry['results'] === 0 ? __('No results recorded') : __('%1 results recorded', $entry['results'])) ?></span></label>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="osrw-merchant__actions"><button type="submit" name="action" value="prepare" class="action-primary" data-prepare <?= count($data['entries']) < 5 ? 'disabled' : '' ?>><?= $escaper->escapeHtml(__('Prepare product review')) ?></button>
+                        <span><?= $escaper->escapeHtml(__('Uses your search service. No paid AI request.')) ?></span></div>
+                <?php elseif ($stage === 'PREPARE' || $stage === 'COMPARE'): ?>
+                    <h2><?= $escaper->escapeHtml($stage === 'PREPARE' ? __('Continue preparing your review') : __('Continue your comparison')) ?></h2>
+                    <p><?= $escaper->escapeHtml(__('Your completed steps are saved. Resume the remaining work when you are ready.')) ?></p>
+                    <button type="submit" class="action-primary" name="action" value="<?= $stage === 'PREPARE' ? 'prepare' : 'compare' ?>"><?= $escaper->escapeHtml(__('Resume')) ?></button>
+                <?php elseif ($stage === 'RATE'): ?>
+                    <?php $page = $screen['query_page']; $group = $screen['groups'][$page] ?? null; ?>
+                    <div class="osrw-merchant__section-heading"><div><h2><?= $escaper->escapeHtml(__('Would these products help this shopper?')) ?></h2><p><?= $escaper->escapeHtml(__('Rate each product for the search shown. Products come from both versions of search.')) ?></p></div>
+                        <strong><?= $escaper->escapeHtml(__('%1 of %2 ratings saved', $screen['rated'], $screen['total'])) ?></strong></div>
+                    <nav class="osrw-merchant__query-nav" aria-label="<?= $escaper->escapeHtmlAttr(__('Searches to review')) ?>">
+                        <?php foreach ($screen['groups'] as $index => $item): ?>
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('osrw/merchant/index', ['store_id' => $screen['store_id'], 'review_id' => $review['id'], 'query' => $index])) ?>" <?= $index === $page ? 'aria-current="page"' : '' ?>><?= $escaper->escapeHtml(($index + 1) . '. ' . $item['text']) ?><?= $item['complete'] ? ' ✓' : '' ?></a>
+                        <?php endforeach; ?>
+                    </nav>
+                    <p class="osrw-merchant__muted"><?= $escaper->escapeHtml(__('Save your ratings before switching searches or leaving this page.')) ?></p>
+                    <?php if ($group): ?>
+                        <h3 class="osrw-merchant__query-title"><?= $escaper->escapeHtml(__('Shopper searched for “%1”', $group['text'])) ?></h3>
+                        <p><?= $escaper->escapeHtml(__('Relevant: a good match. Partly relevant: useful, but not quite right. Not relevant: does not meet the search.')) ?></p>
+                        <div class="osrw-merchant__products">
+                            <?php foreach ($group['items'] as $item): ?>
+                                <fieldset class="osrw-merchant__product"><legend class="osrw-merchant__sr-only"><?= $escaper->escapeHtml($item['name'] ?: __('Product %1', $item['document_id'])) ?></legend>
+                                    <?php $image = $screen['cards'][(int)$item['document_id']]['image'] ?? null; ?>
+                                    <?php if ($image): ?><img src="<?= $escaper->escapeUrl($image) ?>" alt="" width="72" height="72" loading="lazy">
+                                    <?php else: ?><span class="osrw-merchant__image-placeholder" aria-hidden="true"><?= $escaper->escapeHtml(__('No image')) ?></span><?php endif; ?>
+                                    <div class="osrw-merchant__product-name"><strong><?= $escaper->escapeHtml($item['name'] ?: __('Product details unavailable')) ?></strong><span><?= $escaper->escapeHtml($item['sku'] ? __('SKU: %1', $item['sku']) : __('Product reference: %1', $item['document_id'])) ?></span></div>
+                                    <div class="osrw-merchant__ratings">
+                                        <?php foreach (['1' => __('Relevant'), '0.5' => __('Partly relevant'), '0' => __('Not relevant')] as $value => $label): ?>
+                                            <label><input type="radio" name="ratings[<?= $escaper->escapeHtmlAttr($item['key']) ?>]" value="<?= $escaper->escapeHtmlAttr((string)$value) ?>" <?= isset($data['ratings'][$item['key']]) && (float)$data['ratings'][$item['key']] === (float)$value ? 'checked' : '' ?>><?= $escaper->escapeHtml($label) ?></label>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </fieldset>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                    <div class="osrw-merchant__actions osrw-merchant__actions--footer">
+                        <button type="submit" name="action" value="save" class="action-primary"><?= $escaper->escapeHtml(__('Save and continue')) ?></button>
+                        <button type="submit" name="action" value="compare" class="action-secondary"><?= $escaper->escapeHtml(__('Compare reviewed results')) ?></button>
+                        <span><?= $escaper->escapeHtml(__('Every product needs a rating before comparison.')) ?></span>
+                    </div>
+                <?php elseif ($stage === 'DECIDE'): ?>
+                    <?php $comparison = $screen['comparison']; ?>
+                    <h2><?= $escaper->escapeHtml(__('Should this change go live?')) ?></h2>
+                    <p><?= $escaper->escapeHtml(__('The proposal gives product-name matches more influence. This comparison covers your five selected searches. It does not predict sales or results for every search.')) ?></p>
+                    <?php if ($comparison): ?>
+                        <?php if ($comparison['index_state'] !== 'FRESH'): ?>
+                            <div class="osrw-merchant__notice osrw-merchant__notice--warning"><?= $escaper->escapeHtml(__('The catalog changed or could not be verified. Start a fresh review before applying.')) ?></div>
+                        <?php endif; ?>
+                        <?php foreach ($comparison['reasons'] as $reason): ?><div class="osrw-merchant__notice"><?= $escaper->escapeHtml($block->reasonLabel($reason)) ?></div><?php endforeach; ?>
+                        <?php if ($comparison['regressions']): ?><div class="osrw-merchant__notice osrw-merchant__notice--warning"><strong><?= $escaper->escapeHtml(__('%1 searches scored worse. Review these first.', count($comparison['regressions']))) ?></strong></div><?php endif; ?>
+                        <?php $queries = $comparison['queries']; usort($queries, static fn (array $a, array $b): int => (int)$b['is_regression'] <=> (int)$a['is_regression']); ?>
+                        <?php foreach ($queries as $query): ?>
+                            <details class="osrw-merchant__comparison" <?= $query['is_regression'] ? 'open' : '' ?>>
+                                <summary><strong><?= $escaper->escapeHtml($query['query_text']) ?></strong><span><?= $escaper->escapeHtml($query['delta'] < 0 ? __('Scored worse') : ($query['delta'] > 0 ? __('Scored better') : __('No score change'))) ?></span></summary>
+                                <div class="osrw-merchant__rankings">
+                                    <?php foreach (['baseline_rank' => __('Current settings'), 'candidate_rank' => __('Proposed settings')] as $rankKey => $heading): ?>
+                                        <div><h3><?= $escaper->escapeHtml($heading) ?></h3><ol>
+                                            <?php $products = array_values(array_filter($query['products'], static fn (array $p): bool => $p[$rankKey] !== null)); usort($products, static fn (array $a, array $b): int => $a[$rankKey] <=> $b[$rankKey]); ?>
+                                            <?php foreach ($products as $product): ?><li><strong><?= $escaper->escapeHtml($product['name'] ?: __('Product %1', $product['document_id'])) ?></strong><small><?= $escaper->escapeHtml($product['sku']) ?></small></li><?php endforeach; ?>
+                                            <?php if (!$products): ?><li class="osrw-merchant__empty"><?= $escaper->escapeHtml(__('No results')) ?></li><?php endif; ?>
+                                        </ol></div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </details>
+                        <?php endforeach; ?>
+                        <details class="osrw-merchant__technical"><summary><?= $escaper->escapeHtml(__('Comparison details')) ?></summary><p><?= $escaper->escapeHtml(__('Change in ranking quality (NDCG@10): %1. Rated product coverage: %2%.', number_format($comparison['delta'], 4), number_format($comparison['coverage'] * 100, 0))) ?></p><p><?= $escaper->escapeHtml(implode(', ', $comparison['reasons'])) ?></p></details>
+                    <?php endif; ?>
+                    <?php if ($screen['applied_pending']): ?><p><?= $escaper->escapeHtml(__('This change is already live. Confirm its saved review status to finish.')) ?></p><?php endif; ?>
+                    <?php if ($screen['can_apply']): ?>
+                        <div class="osrw-merchant__apply"><label><input type="checkbox" name="confirm" value="apply"> <?= $escaper->escapeHtml(__('Apply these settings to live catalog search for %1. Shoppers will see the change. The previous settings can be restored.', $screen['store_label'])) ?></label>
+                            <button type="submit" name="action" value="apply" class="action-primary"><?= $escaper->escapeHtml($screen['applied_pending'] ? __('Confirm saved status') : __('Apply to this store view')) ?></button></div>
+                    <?php elseif (!$block->canChangeLive()): ?>
+                        <p><?= $escaper->escapeHtml(__('Your role can review search results. Applying changes requires an administrator with permission to change live search. The evidence is available in the advanced workbench.')) ?></p>
+                    <?php else: ?>
+                        <p><?= $escaper->escapeHtml(__('Applying is unavailable until the comparison and current settings pass all required checks.')) ?></p>
+                    <?php endif; ?>
+                <?php elseif ($stage === 'APPLIED'): ?>
+                    <h2><?= $escaper->escapeHtml(__('Your reviewed change was applied')) ?></h2><p><?= $escaper->escapeHtml(__('Check the live search summary above for the settings currently in use.')) ?></p>
+                    <?php if ($screen['restored_pending']): ?><p><?= $escaper->escapeHtml(__('The previous settings are already restored. Confirm the saved review status to finish.')) ?></p><?php endif; ?>
+                    <?php if ($screen['can_restore']): ?>
+                        <div class="osrw-merchant__apply"><label><input type="checkbox" name="confirm" value="restore"> <?= $escaper->escapeHtml(__('Restore the settings used before this review for %1.', $screen['store_label'])) ?></label><button type="submit" name="action" value="restore" class="action-secondary"><?= $escaper->escapeHtml($screen['restored_pending'] ? __('Confirm saved status') : __('Restore previous settings')) ?></button></div>
+                    <?php else: ?><p><?= $escaper->escapeHtml(__('These settings are no longer the current change, or your role cannot restore them. Ask your search administrator to review the live history.')) ?></p><?php endif; ?>
+                <?php elseif ($stage === 'RESTORED'): ?>
+                    <h2><?= $escaper->escapeHtml(__('Previous settings restored')) ?></h2><p><?= $escaper->escapeHtml(__('Your comparison remains saved. Start another review when you are ready.')) ?></p>
+                <?php elseif ($stage === 'KEPT'): ?>
+                    <h2><?= $escaper->escapeHtml(__('Review closed without a live change')) ?></h2><p><?= $escaper->escapeHtml(__('Your saved review did not change storefront search.')) ?></p>
+                <?php endif; ?>
+                <?php if (in_array($stage, ['CHOOSE', 'PREPARE', 'RATE', 'COMPARE', 'DECIDE'], true)): ?>
+                    <div class="osrw-merchant__close"><button type="submit" name="action" value="keep" class="action-secondary"><?= $escaper->escapeHtml(__('Keep current settings and close review')) ?></button></div>
+                <?php endif; ?>
+                <p class="osrw-merchant__processing" data-processing role="status" aria-live="polite" hidden><?= $escaper->escapeHtml(__('Working on your review. Please keep this page open.')) ?></p>
+            </form>
+        <?php endif; ?>
+        <?php if ($screen['history']): ?>
+            <details class="osrw-merchant__technical"><summary><?= $escaper->escapeHtml(__('Your recent reviews')) ?></summary>
+                <ul><?php foreach ($screen['history'] as $previous): ?>
+                    <?php $stateLabel = match ($previous['stage']) {
+                        'CHOOSE' => __('Choose searches'), 'PREPARE' => __('Ready to resume preparation'),
+                        'RATE' => __('Product ratings in progress'), 'COMPARE' => __('Ready to resume comparison'),
+                        'DECIDE' => __('Comparison ready'), 'APPLIED' => __('Applied'), 'RESTORED' => __('Restored'),
+                        default => __('Closed'),
+                    }; ?>
+                    <li><a href="<?= $escaper->escapeUrl($block->getUrl('osrw/merchant/index', ['store_id' => $screen['store_id'], 'review_id' => $previous['id']])) ?>"><?= $escaper->escapeHtml(__('%1 · %2 UTC', $stateLabel, $previous['updated_at'])) ?></a></li>
+                <?php endforeach; ?></ul>
+            </details>
+        <?php endif; ?>
+        <section class="osrw-merchant__start">
+            <h2><?= $escaper->escapeHtml($review ? __('Start a new review') : __('Find a useful search improvement')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('We will suggest a small set of real shopper searches and test stronger product-name matching. Review five searches at your own pace.')) ?></p>
+            <form method="post" action="<?= $escaper->escapeUrl($updateUrl) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="action" value="start"><input type="hidden" name="store_id" value="<?= (int)$screen['store_id'] ?>">
+                <label for="merchant-period"><?= $escaper->escapeHtml(__('Search history')) ?></label>
+                <select id="merchant-period" class="admin__control-select" name="days"><option value="30"><?= $escaper->escapeHtml(__('Last 30 days')) ?></option><option value="90"><?= $escaper->escapeHtml(__('Last 90 days')) ?></option></select>
+                <button type="submit" class="<?= $review ? 'action-secondary' : 'action-primary' ?>"><?= $escaper->escapeHtml(__('Find searches to review')) ?></button>
+            </form>
+            <p class="osrw-merchant__muted"><?= $escaper->escapeHtml(__('No storefront changes are made until you explicitly apply a successful comparison. You can return to saved reviews below.')) ?></p>
+        </section>
+    <?php endif; ?>
+</div>

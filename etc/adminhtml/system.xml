@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="osrw" translate="label" type="text" sortOrder="905"
+                 showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>OpenSearch Relevance Workbench</label>
+            <tab>catalog</tab>
+            <resource>MageOS_OpenSearchRelevanceWorkbench::manage_settings</resource>
+            <group id="llm" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Private Lab LLM Judgments</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable reviewed Phase 2 workflow</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Uses deployed model IDs only. Connector credentials never enter Magento.</comment>
+                </field>
+                <field id="allowlisted_models" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Allowlisted deployed models</label>
+                    <comment>One per line: model-id|display name|provider. Do not enter keys or credentials.</comment>
+                </field>
+                <field id="prompt" translate="label comment" type="textarea" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Frozen rating prompt</label>
+                    <comment>Must include {{hits}} or {{results}}, plus {{queryText}} or {{searchText}}. A changed prompt creates a new cache identity.</comment>
+                </field>
+                <field id="context_fields" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Disclosed product fields</label>
+                    <comment>Comma-separated allowlist. This version supports name and sku.</comment>
+                </field>
+                <field id="token_limit" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Token limit per request</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Allowed range: 1 to 8192.</comment>
+                </field>
+                <field id="maximum_retries" translate="label comment" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Connector retry maximum</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Allowed range: 0 to 3. Must match the OpenSearch connector policy; this setting does not configure connector retries.</comment>
+                </field>
+                <field id="processing_timeout_minutes" translate="label comment" type="text" sortOrder="70"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Interrupted-run deadline in minutes</label>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Allowed range: 5 to 120. Processing beyond this deadline is marked interrupted.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

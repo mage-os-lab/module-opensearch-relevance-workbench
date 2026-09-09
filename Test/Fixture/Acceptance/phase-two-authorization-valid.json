@@ -1,0 +1,16 @@
+{
+    "schema_version": 1,
+    "preregistration_sha256": "688cbd817c0d1187790b0898880d236322ee419c41dc7fd75e703dadde6ae7e0",
+    "envelope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "confirmed_envelope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "previewed_at": "2026-09-02T12:00:00+00:00",
+    "authorized_at": "2026-09-02T12:04:59+00:00",
+    "expires_at": "2026-09-02T12:09:59+00:00",
+    "authorization_actor": "Fixture Operator",
+    "authorization_actor_id": 42,
+    "maximum_calls": 100,
+    "maximum_requests_including_retries": 100,
+    "maximum_tokens": 1000000,
+    "spend_ceiling_amount": "10.00",
+    "spend_ceiling_currency": "USD"
+}

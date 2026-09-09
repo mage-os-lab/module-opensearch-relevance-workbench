@@ -1,0 +1,11 @@
+parameters:
+    level: 7
+    paths:
+        - Api
+        - Block
+        - Controller
+        - Model
+        - Plugin
+        - Setup
+    parallel:
+        maximumNumberOfProcesses: 1

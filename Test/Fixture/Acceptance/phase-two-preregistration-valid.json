@@ -1,0 +1,64 @@
+{
+    "schema_version": 1,
+    "environment": {
+        "name": "Disposable private-lab fixture",
+        "store_id": 2,
+        "store_code": "wands"
+    },
+    "session": {
+        "date": "2026-09-02",
+        "timezone": "America/Indiana/Indianapolis",
+        "operator": "Fixture Operator",
+        "independent_reviewer": "Fixture Reviewer"
+    },
+    "artifact": {
+        "module_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "runtime_image_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "search_relevance_tag": "3.8.0.0",
+        "search_relevance_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ml_commons_tag": "3.8.0.0",
+        "ml_commons_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rollback_image_id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "magento_backup_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "opensearch_config_backup_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "ownership": {
+        "runtime_owner": "Fixture Runtime Owner",
+        "connector_owner": "Fixture Connector Owner",
+        "provider_cost_owner": "Fixture Cost Owner",
+        "operations_owner": "Fixture Operations Owner"
+    },
+    "provider": {
+        "model_id": "provider-model-1",
+        "display_name": "Provider-backed private-lab judge",
+        "provider": "APPROVED_PROVIDER",
+        "spend_ceiling_amount": "10.00",
+        "spend_ceiling_currency": "USD"
+    },
+    "calibration": {
+        "snapshot_uuid": "11111111-1111-4111-8111-111111111111",
+        "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseline_uuid": "22222222-2222-4222-8222-222222222222",
+        "baseline_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "candidate_uuid": "33333333-3333-4333-8333-333333333333",
+        "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "index_evidence_uuid": "44444444-4444-4444-8444-444444444444",
+        "physical_index": "relevance_product_2_v7",
+        "human_reviewer": "Fixture Human Reviewer",
+        "query_count": 20,
+        "pair_count": 100,
+        "known_item_query": "private fixture query",
+        "known_item_expected_item": "private fixture item",
+        "agreement_floor": 0.6,
+        "disclosed_fields": [
+            "name",
+            "sku"
+        ]
+    },
+    "policy": {
+        "support_window": "Private-lab fixture only",
+        "retirement_date": "2026-09-30",
+        "logging_retention_policy": "Fixture evidence policy",
+        "exit_rule": "Stop on identity drift, scope expansion, missing coverage, or an unbounded provider request."
+    }
+}

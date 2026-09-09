@@ -1,0 +1,16 @@
+{
+    "schema_version": 1,
+    "preregistration_sha256": "OPEN",
+    "envelope_sha256": "OPEN",
+    "confirmed_envelope_sha256": "OPEN",
+    "previewed_at": "OPEN",
+    "authorized_at": "OPEN",
+    "expires_at": "OPEN",
+    "authorization_actor": "OPEN",
+    "authorization_actor_id": 0,
+    "maximum_calls": 0,
+    "maximum_requests_including_retries": 0,
+    "maximum_tokens": 0,
+    "spend_ceiling_amount": "0.00",
+    "spend_ceiling_currency": "OPEN"
+}
