@@ -14,7 +14,13 @@ opensearch_port="${OSRW_MAGEOS_OPENSEARCH_PORT:-19218}"
 opensearch_url="http://127.0.0.1:${opensearch_port}"
 hyva_repository_url="${OSRW_HYVA_REPOSITORY_URL:-}"
 hyva_version="${OSRW_HYVA_VERSION:-}"
+mageos_version="${MAGEOS_VERSION:-3.4.0}"
 expected_theme=""
+
+if [[ ! "${mageos_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "MAGEOS_VERSION must be an exact x.y.z Mage-OS version." >&2
+    exit 2
+fi
 
 if [[ -e "${fixture_root}" ]]; then
     echo "Refusing to overwrite existing fixture path: ${fixture_root}" >&2
@@ -61,7 +67,7 @@ composer create-project \
     --repository-url=https://repo.mage-os.org/ \
     mage-os/project-community-edition \
     "${fixture_root}" \
-    "3.4.0"
+    "${mageos_version}"
 
 touch "${fixture_root}/var/.osrw-disposable-fixture"
 
