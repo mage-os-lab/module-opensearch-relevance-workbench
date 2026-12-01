@@ -18,6 +18,10 @@
 - Polling preserves terminal calibration states and rejects stale database writes.
 - Privacy policy `osrw-privacy-v2` excludes email addresses embedded in search phrases.
 
+### Compatibility
+
+- Composer accepts Mage-OS 3.4 to 4.0, and the installed qualification runs on Mage-OS 3.4.0 and 4.0.0.
+
 ### Upgrade notes and limitations
 
 Run `setup:upgrade` after updating the module. Earlier unbound LLM authorizations are quarantined as `SUBMISSION_UNKNOWN`; they require outcome investigation before replacement work. Existing approved snapshots keep their original identities and need disclosure review. See [Installation and recovery](docs/INSTALLATION.md).

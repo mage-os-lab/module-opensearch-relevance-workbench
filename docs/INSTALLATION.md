@@ -4,7 +4,7 @@ This is an experimental extension for a disposable development store or a dedica
 
 ## Compatibility
 
-The package requires Mage-OS 3.4.x and PHP 8.3, 8.4, or 8.5. Installed qualification uses Mage-OS 3.4.0, PHP 8.4, MySQL 8.4, and OpenSearch 3.8.0 with Search Relevance and ML Commons 3.8.0.0. Other Magento distributions and OpenSearch versions have not been qualified. Module unit checks across PHP versions do not establish full-store compatibility on every version.
+The package requires Mage-OS 3.4.x to 4.0.x and PHP 8.3, 8.4, or 8.5. Installed qualification uses Mage-OS 3.4.0 and 4.0.0, PHP 8.4, MySQL 8.4, and OpenSearch 3.8.0 with Search Relevance and ML Commons 3.8.0.0. Other Magento distributions and OpenSearch versions have not been qualified. Module unit checks across PHP versions do not establish full-store compatibility on every version.
 
 The human workflow uses the pinned standard OpenSearch distribution. The optional LLM workflow has additional requirements and experimental limitations in [LLM operations](LLM-OPERATIONS.md). OpenSearch Hybrid is optional and remains a separate module.
 

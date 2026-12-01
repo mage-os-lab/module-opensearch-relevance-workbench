@@ -36,7 +36,7 @@ Both restricted fixture roles deny direct catalog-document searches and cluster-
 
 ## Installed Mage-OS fixture
 
-The public lane installs Mage-OS 3.4.0 with PHP 8.4, MySQL 8.4, and pinned OpenSearch 3.8.0. It has no private Composer dependency.
+The public lane installs Mage-OS 3.4.0 and 4.0.0 with PHP 8.4, MySQL 8.4, and pinned OpenSearch 3.8.0. It has no private Composer dependency. Locally, `MAGEOS_VERSION` selects the exact Mage-OS version to install (default 3.4.0).
 
 ```bash
 composer fixture:mageos:up

@@ -35,13 +35,13 @@ Offline scores describe the reviewed sample. They do not establish revenue lift 
 
 | Component | Requirement or qualification |
 | --- | --- |
-| Mage-OS | 3.5.x; installed fixture uses 3.4.0 |
+| Mage-OS | 3.4.x to 4.0.x; installed fixtures use 3.4.0 and 4.0.0 |
 | PHP | Package accepts 8.3, 8.4, and 8.5; installed Mage-OS fixture uses 8.4 |
 | OpenSearch | 3.8.0 with Search Relevance and ML Commons 3.8.0.0 |
 | OpenSearch Hybrid | Optional, separate module |
 | Docker | Required for the integration and installed-system test fixtures |
 
-The Mage-OS 3.5.x target above is not yet reflected in Composer: the current package restricts Mage-OS dependencies to `3.4.*`. Installed qualification remains on 3.4.0; this snapshot does not establish installation or compatibility on 3.5.x.
+Composer accepts Mage-OS 3.4 to 4.0. Installed qualification runs on 3.4.0 and 4.0.0, the lowest and the newest accepted versions; 3.5.x and 3.6.x are accepted but not installed in CI.
 
 The human workflow uses the pinned standard OpenSearch image. LLM judgments require the dependency-corrected experimental runtime described in [LLM operations](docs/LLM-OPERATIONS.md). Other Magento distributions and OpenSearch versions have not been qualified.
 

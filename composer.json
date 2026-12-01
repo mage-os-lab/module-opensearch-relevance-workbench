@@ -16,14 +16,14 @@
     "ext-hash": "*",
     "ext-intl": "*",
     "ext-json": "*",
-    "mage-os/framework": "3.4.*",
-    "mage-os/module-advanced-search": "3.4.*",
-    "mage-os/module-backend": "3.4.*",
-    "mage-os/module-catalog": "3.4.*",
-    "mage-os/module-catalog-search": "3.4.*",
-    "mage-os/module-open-search": "3.4.*",
-    "mage-os/module-search": "3.4.*",
-    "mage-os/module-store": "3.4.*"
+    "mage-os/framework": "^3.4 || ^4.0",
+    "mage-os/module-advanced-search": "^3.4 || ^4.0",
+    "mage-os/module-backend": "^3.4 || ^4.0",
+    "mage-os/module-catalog": "^3.4 || ^4.0",
+    "mage-os/module-catalog-search": "^3.4 || ^4.0",
+    "mage-os/module-open-search": "^3.4 || ^4.0",
+    "mage-os/module-search": "^3.4 || ^4.0",
+    "mage-os/module-store": "^3.4 || ^4.0"
   },
   "require-dev": {
     "mage-os/magento-coding-standard": "3.4.0",
